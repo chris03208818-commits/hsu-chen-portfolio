@@ -10,7 +10,7 @@ window.PORTFOLIO_CONFIG = {
     city: 'TAIPEI, TAIWAN',
     locationDetail: '台灣 台北 · Taipei, Taiwan (UTC+8)',
     timezone: 'Asia/Taipei',
-    email: 'chrid03208818@gmail.com',
+    email: 'chris03208818@gmail.com',
     availability: '開放平面設計、書籍編排、視覺實驗與攝影合作洽談。歡迎直接來信交流。',
     availabilityShort: 'OPEN FOR COLLABORATION',
     responseTime: '工作日 24–48 小時內回覆',

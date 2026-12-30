@@ -27,7 +27,7 @@ await loadEnvFile();
 
 const port = Number(process.env.PORT || 8080);
 const host = process.env.HOST || '127.0.0.1';
-const contactTo = process.env.CONTACT_TO || 'chrid03208818@gmail.com';
+const contactTo = process.env.CONTACT_TO || 'chris03208818@gmail.com';
 const resendFrom = process.env.RESEND_FROM || 'Portfolio Contact <onboarding@resend.dev>';
 const maxBodyBytes = 64 * 1024;
 

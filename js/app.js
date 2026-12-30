@@ -809,7 +809,7 @@
           experimental: '實驗視覺與展覽合作',
           other: '其他合作或交流',
         };
-        const recipient = (config.creator && config.creator.email) || 'chrid03208818@gmail.com';
+        const recipient = (config.creator && config.creator.email) || 'chris03208818@gmail.com';
         const response = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(recipient), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
