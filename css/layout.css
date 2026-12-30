@@ -765,3 +765,21 @@
     justify-content: flex-start;
   }
 }
+
+/* 首頁關鍵字與最新上傳作品 */
+.hero-keywords { margin-top: clamp(1.2rem, 2.4vw, 1.8rem); color: var(--ink-muted); }
+.latest-works { grid-column: 1 / span 5; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0.85rem; align-items: start; }
+.latest-works__head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--ink-primary); padding-top: 0.6rem; }
+.latest-works__title { font-family: var(--font-tc); font-weight: 700; letter-spacing: 0.06em; }
+.latest-work { cursor: pointer; margin: 0; }
+.latest-work:nth-child(3) { margin-top: 1.6rem; }
+.latest-work:nth-child(4) { margin-top: 3.2rem; }
+.latest-work figcaption { display: grid; grid-template-columns: auto 1fr auto; gap: 0.45rem; align-items: baseline; margin-top: 0.5rem; font-size: var(--text-sm); }
+.latest-work figcaption em { font-style: normal; font-family: var(--font-display); font-size: 0.8em; color: var(--ink-muted); }
+.social-handle { text-transform: none; }
+@media (max-width: 1080px) { .latest-works { grid-column: 1 / span 12; } }
+@media (max-width: 760px) {
+  .latest-works { gap: 0.6rem; }
+  .latest-work:nth-child(3), .latest-work:nth-child(4) { margin-top: 0; }
+  .latest-work figcaption { grid-template-columns: 1fr; gap: 0.15rem; }
+}
