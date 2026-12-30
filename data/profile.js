@@ -16,7 +16,7 @@ window.PORTFOLIO_PROFILE = {
     { label: '就讀 SCHOOL', value: '世新大學 圖文傳播學系（二年級在學）' },
     { label: '據點 BASE', value: '台灣 台北 Taipei, Taiwan' },
     { label: '領域 FOCUS', value: '平面設計、編輯出版、攝影、實驗媒材' },
-    { label: '聯絡 EMAIL', value: 'chris03208818@gmail.com' },
+    { label: '聯絡 EMAIL', value: 'chrid03208818@gmail.com' },
   ],
 
   /* 手風琴選單 */
@@ -58,7 +58,7 @@ window.PORTFOLIO_PROFILE = {
       num: '05',
       titleTC: '合作與交流方式',
       titleEN: 'COLLABORATION',
-      text: '歡迎透過 Email（chris03208818@gmail.com）或 Instagram 聯繫討論平面設計、拍攝合作、展覽視覺或單純的創作交流，來信可簡短附上主題與預計時程。',
+      text: '歡迎透過 Email（chrid03208818@gmail.com）或 Instagram 聯繫討論平面設計、拍攝合作、展覽視覺或單純的創作交流，來信可簡短附上主題與預計時程。',
     },
   ],
 };
