@@ -809,20 +809,19 @@
           experimental: '實驗視覺與展覽合作',
           other: '其他合作或交流',
         };
-        const recipient = (config.creator && config.creator.email) || 'chris03208818@gmail.com';
-        const response = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(recipient), {
+        const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
+            access_key: '86e9f744-7da0-4d89-81dc-f9564b301a84',
+            subject: '[作品集聯絡] ' + nameVal + '｜' + (typeLabels[projectTypeVal] || typeLabels.other),
+            from_name: '作品集聯絡表單',
+            replyto: emailVal,
             '姓名／單位': nameVal,
             'Email': emailVal,
             '合作類型': typeLabels[projectTypeVal] || typeLabels.other,
             '訊息': msgVal,
-            _subject: '[作品集聯絡] ' + nameVal + '｜' + (typeLabels[projectTypeVal] || typeLabels.other),
-            _replyto: emailVal,
-            _template: 'table',
-            _captcha: 'false',
-            _honey: websiteVal,
+            botcheck: websiteVal,
           }),
         });
         const result = await response.json().catch(() => ({}));
