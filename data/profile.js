@@ -4,7 +4,7 @@
    ============================================================ */
 
 window.PORTFOLIO_PROFILE = {
-  portrait: 'assets/images/portrait.jpg',
+  portrait: 'portrait.jpg.jpg',
   statement: '在秩序與直覺之間，以克制的排版語彙與敏銳的觀察，記錄日常中被忽略的光影、材質與符號。',
   bio: [
     '郭柏辰（Bo-Chen Kuo），現就讀於世新大學圖文傳播學系二年級（現居台北）。創作橫跨平面設計、展覽視覺、編輯出版、紀實街拍、棚拍光影實驗與混合媒材研究。',
