@@ -16,13 +16,6 @@ window.PORTFOLIO_CONFIG = {
     responseTime: '工作日 24–48 小時內回覆',
   },
 
-  heroDisciplines: [
-    '平面與識別 Graphic Design',
-    '編輯出版 Editorial Design',
-    '紀實與棚拍 Photography',
-    '實驗與媒材 Experimental',
-  ],
-
   /* 作品分類篩選清單（方案 1，已將《忽》歸類至實驗與媒材） */
   categories: [
     { id: 'all', labelTC: '全部', labelEN: 'ALL' },

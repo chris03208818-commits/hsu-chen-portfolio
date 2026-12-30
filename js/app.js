@@ -1,6 +1,6 @@
 /* ============================================================
    主程式邏輯 js/app.js
-   - 作品分類篩選、編輯版面/清單索引切換、懸停縮圖預覽
+   - 作品分類篩選、圖像版面/清單索引切換、懸停縮圖預覽
    - 作品詳情抽屜、多圖輪播幻燈片（按鈕/圓點/鍵盤/觸控滑動）
    - 手風琴選單、12 欄格線參考層、即時台北時鐘、一鍵複製信箱、表單驗證
    ============================================================ */
@@ -168,16 +168,10 @@
   function hydrateStaticContent() {
     const creator = config.creator || {};
     const heroStatus = document.getElementById('hero-status');
-    const heroDisciplines = document.getElementById('hero-discipline-list');
     const mobileAvail = document.getElementById('mobile-availability');
     const mobileEmail = document.getElementById('mobile-email-link');
 
     if (heroStatus) heroStatus.textContent = creator.city || 'TAIPEI, TAIWAN';
-    if (heroDisciplines && Array.isArray(config.heroDisciplines)) {
-      heroDisciplines.innerHTML = config.heroDisciplines
-        .map((item) => '<li>' + escapeHtml(item) + '</li>')
-        .join('');
-    }
     if (mobileAvail) mobileAvail.textContent = creator.availabilityShort || '';
     if (mobileEmail) {
       mobileEmail.textContent = creator.email || '';
@@ -221,13 +215,13 @@
           if (s.reserved || !s.url) {
             return (
               '<li><div class="is-reserved">' +
-              '<span>' + escapeHtml(s.label) + ' <span class="mono-label" style="margin-left:0.35rem;">' + escapeHtml(s.handle) + '</span></span>' +
+              '<span>' + escapeHtml(s.label) + ' <span class="mono-label social-handle" style="margin-left:0.35rem;">' + escapeHtml(s.handle) + '</span></span>' +
               '<span class="mono-label">—</span></div></li>'
             );
           }
           return (
             '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener noreferrer">' +
-            '<span>' + escapeHtml(s.label) + ' <span class="mono-label" style="color:var(--ink-inverse-muted);margin-left:0.35rem;">' + escapeHtml(s.handle) + '</span></span>' +
+            '<span>' + escapeHtml(s.label) + ' <span class="mono-label social-handle" style="color:var(--ink-inverse-muted);margin-left:0.35rem;">' + escapeHtml(s.handle) + '</span></span>' +
             '<span aria-hidden="true">↗</span></a></li>'
           );
         })
@@ -289,7 +283,7 @@
     const isFiltered = state.activeCategory !== 'all';
     grid.classList.toggle('is-filtered', isFiltered);
 
-    /* 渲染編輯版面網格 */
+    /* 渲染圖像版面網格 */
     grid.innerHTML = list
       .map((p, idx) => {
         const layoutClass = isFiltered ? '' : (p.layoutClass || '');
@@ -808,19 +802,32 @@
       }
 
       try {
-        const response = await fetch('/api/contact', {
+        const typeLabels = {
+          graphic: '平面設計與視覺識別',
+          photography: '藝術／紀實攝影',
+          editorial: '書籍與刊物編排',
+          experimental: '實驗視覺與展覽合作',
+          other: '其他合作或交流',
+        };
+        const recipient = (config.creator && config.creator.email) || 'chris03208818@gmail.com';
+        const response = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(recipient), {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            name: nameVal,
-            email: emailVal,
-            projectType: projectTypeVal,
-            message: msgVal,
-            website: websiteVal,
+            '姓名／單位': nameVal,
+            'Email': emailVal,
+            '合作類型': typeLabels[projectTypeVal] || typeLabels.other,
+            '訊息': msgVal,
+            _subject: '[作品集聯絡] ' + nameVal + '｜' + (typeLabels[projectTypeVal] || typeLabels.other),
+            _replyto: emailVal,
+            _template: 'table',
+            _captcha: 'false',
+            _honey: websiteVal,
           }),
         });
         const result = await response.json().catch(() => ({}));
-        if (!response.ok) {
+        const succeeded = result.success === true || result.success === 'true';
+        if (!response.ok || !succeeded) {
           throw new Error(result.message || '目前無法送出訊息，請改用 Email 直接聯絡。');
         }
 
