@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="郭柏辰 Bo-Chen Kuo — 平面設計、編輯出版、紀實攝影與實驗媒材個人作品集。當代極簡與編輯式排版視覺檔案。">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>郭柏辰 Bo-Chen Kuo — 視覺設計與攝影作品集 | Visual & Photography Archive</title>
+
+  <!-- 字體載入：Noto Sans TC（現代黑體，類文鼎晶熙黑風格）、Archivo（可變字寬無襯線英文字體）、Inter、IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,300..900&family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- 設計系統樣式 -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+  <!-- 跳至主內容連結（無障礙設計） -->
+  <a href="#main-content" class="skip-link">跳至主要內容 / Skip to content</a>
+
+  <!-- 桌面版作品列表懸停預覽浮動視窗 -->
+  <div id="index-preview" class="index-preview" aria-hidden="true">
+    <div class="index-preview__frame">
+      <img id="index-preview-img" src="" alt="">
+    </div>
+    <div class="index-preview__meta">
+      <span id="index-preview-code"></span>
+      <span id="index-preview-year"></span>
+    </div>
+  </div>
+
+  <!-- 桌面版圖片懸停自訂游標標籤 -->
+  <div id="cursor-tag" class="cursor-tag" aria-hidden="true">VIEW</div>
+
+  <!-- 頂部固定導覽列 -->
+  <header id="site-header" class="site-header">
+    <div class="container site-header__inner">
+      <a href="#home" class="brand" aria-label="郭柏辰 Bo-Chen Kuo 首頁">
+        <span class="brand__tc">郭柏辰</span>
+        <span class="brand__sep" aria-hidden="true">/</span>
+        <span class="brand__en">BO-CHEN KUO</span>
+      </a>
+
+      <div class="site-header__meta" aria-label="所在地即時時間">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="mono-label">TPE</span>
+        <time id="live-clock" class="mono-label">--:--:--</time>
+      </div>
+
+      <nav class="site-nav" aria-label="主導覽列">
+        <a href="#home" class="nav-link" data-section="home">
+          <span class="nav-link__idx">01</span>
+          <span class="nav-link__label">首頁</span>
+        </a>
+        <a href="#works" class="nav-link" data-section="works">
+          <span class="nav-link__idx">02</span>
+          <span class="nav-link__label">作品</span>
+        </a>
+        <a href="#about" class="nav-link" data-section="about">
+          <span class="nav-link__idx">03</span>
+          <span class="nav-link__label">關於</span>
+        </a>
+        <a href="#contact" class="nav-link" data-section="contact">
+          <span class="nav-link__idx">04</span>
+          <span class="nav-link__label">聯絡</span>
+        </a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button id="menu-toggle" type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟選單">
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 手機版全螢幕選單抽屜 -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__inner">
+      <div class="mobile-drawer__top mono-label">
+        <span>NAVIGATION / 網站目錄</span>
+        <span id="mobile-clock">TPE --:--</span>
+      </div>
+      <nav class="mobile-nav" aria-label="行動版導覽列">
+        <a href="#home" class="mobile-nav__link">
+          <span class="mono-label">01</span>
+          <span class="mobile-nav__title">首頁 <em>INDEX</em></span>
+        </a>
+        <a href="#works" class="mobile-nav__link">
+          <span class="mono-label">02</span>
+          <span class="mobile-nav__title">作品 <em>WORKS</em></span>
+        </a>
+        <a href="#about" class="mobile-nav__link">
+          <span class="mono-label">03</span>
+          <span class="mobile-nav__title">關於 <em>ABOUT</em></span>
+        </a>
+        <a href="#contact" class="mobile-nav__link">
+          <span class="mono-label">04</span>
+          <span class="mobile-nav__title">聯絡 <em>CONTACT</em></span>
+        </a>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <p class="mono-label" id="mobile-availability"></p>
+        <a href="#contact" class="mobile-drawer__email" id="mobile-email-link"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主要內容 -->
+  <main id="main-content">
+    <!-- 01 / 首頁 HERO -->
+    <section id="home" class="section hero">
+      <div class="container">
+        <!-- 編輯式頂部索引條 -->
+        <div class="editorial-strip reveal">
+          <span class="mono-label">ARCHIVE VOL. 01 — 2025–2027</span>
+          <span class="mono-label hero-strip__center">GRAPHIC DESIGN · PHOTOGRAPHY · EDITORIAL</span>
+          <span class="mono-label" id="hero-status">TAIPEI, TAIWAN</span>
+        </div>
+
+        <!-- 非對稱巨型字體編排：混合字寬、字重、字級 -->
+        <div class="hero-grid grid-12">
+          <div class="hero-title-block reveal">
+            <h1 class="hero-display">
+              <span class="hero-display__line hero-display__line--condensed">FORM</span>
+              <span class="hero-display__line hero-display__line--mixed">
+                <span class="hero-display__tc">把日常看歪一點</span>
+                <span class="hero-display__expanded">STUDY</span>
+              </span>
+            </h1>
+            <p class="hero-subtitle">
+              從日常裡撿起被忽略的細節，做成圖像、頁面與影像。<br>
+              在清楚的結構裡，保留一點偏移、幽默和自己的觀看方式。
+            </p>
+            <div class="hero-cta-row">
+              <a href="#works" class="btn-editorial btn-editorial--solid">
+                <span>瀏覽精選作品</span>
+                <span class="btn-editorial__en">EXPLORE WORKS</span>
+                <span class="btn-editorial__arrow" aria-hidden="true">↓</span>
+              </a>
+              <a href="#contact" class="btn-editorial btn-editorial--ghost">
+                <span>合作洽談</span>
+                <span class="btn-editorial__en">INQUIRE</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 右側非對稱精選視覺：雙圖交錯與垂直座標標記 -->
+          <div class="hero-visual-block reveal reveal--delay-1">
+            <figure class="hero-fig hero-fig--primary" data-cursor="VIEW" data-open-project="floors" tabindex="0" role="button" aria-label="檢視作品：FLOORS 雜誌">
+              <span class="hero-fig__side-label mono-label" aria-hidden="true">FIG. 01 — EDITORIAL ZINE</span>
+              <div class="img-frame ratio-3-4 work-card__media--bordered">
+                <img src="assets/works/floors/img_1637.jpg" alt="FLOORS 雜誌實體封面，放置於磨石子地板上" loading="eager">
+              </div>
+              <figcaption class="hero-fig__caption">
+                <span class="mono-label">01</span>
+                <span>FLOORS <em>雜誌</em></span>
+                <span class="mono-label">2026</span>
+              </figcaption>
+            </figure>
+
+            <figure class="hero-fig hero-fig--secondary" data-cursor="VIEW" data-open-project="wanhua" tabindex="0" role="button" aria-label="檢視作品：遺忘">
+              <div class="img-frame ratio-3-2">
+                <img src="assets/works/wanhua/dsc_0070.jpg" alt="遺忘紀實攝影，透過玻璃反射疊合室內長輩與街景" loading="eager">
+              </div>
+              <figcaption class="hero-fig__caption">
+                <span class="mono-label">02</span>
+                <span>遺忘 <em>FORGOTTEN</em></span>
+                <span class="mono-label">2026</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- 首頁下方核心概念與數據註解 -->
+        <div class="hero-footer-bar grid-12 reveal reveal--delay-2">
+          <div class="hero-note">
+            <span class="mono-label">INDEX STATEMENT</span>
+            <p>
+              本網站為可持續擴充之視覺檔案庫。介面以純白與中性灰階建立秩序，保留每件作品的原始色彩與獨立視覺語氣。
+            </p>
+          </div>
+          <div class="hero-disciplines">
+            <span class="mono-label">DISCIPLINES</span>
+            <ul class="discipline-tags" id="hero-discipline-list"></ul>
+          </div>
+          <div class="hero-scroll">
+            <a href="#works" class="scroll-cue" aria-label="向下捲動至作品集">
+              <span class="mono-label">SCROLL</span>
+              <span class="scroll-cue__line" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 細緻跑馬文字分隔帶（可點擊暫停/符合減緩動態設定） -->
+    <div class="ticker-band" aria-hidden="true">
+      <div class="ticker-track">
+        <span>VISUAL IDENTITY</span><span>—</span>
+        <span>平面設計</span><span>—</span>
+        <span>FINE ART PHOTOGRAPHY</span><span>—</span>
+        <span>建築與紀實攝影</span><span>—</span>
+        <span>EDITORIAL SYSTEMS</span><span>—</span>
+        <span>編輯出版</span><span>—</span>
+        <span>EXPERIMENTAL PRINT</span><span>—</span>
+        <span>實驗印刷</span><span>—</span>
+        <span>VISUAL IDENTITY</span><span>—</span>
+        <span>平面設計</span><span>—</span>
+        <span>FINE ART PHOTOGRAPHY</span><span>—</span>
+        <span>建築與紀實攝影</span><span>—</span>
+        <span>EDITORIAL SYSTEMS</span><span>—</span>
+        <span>編輯出版</span><span>—</span>
+        <span>EXPERIMENTAL PRINT</span><span>—</span>
+        <span>實驗印刷</span><span>—</span>
+      </div>
+    </div>
+
+    <!-- 02 / 作品集 WORKS -->
+    <section id="works" class="section works-section">
+      <div class="container">
+        <div class="section-header grid-12 reveal">
+          <div class="section-header__index">
+            <span class="mono-label">02 / SELECTED WORKS</span>
+          </div>
+          <div class="section-header__title-wrap">
+            <h2 class="section-title">
+              <span class="section-title__tc">作品檔案</span>
+              <span class="section-title__en">ARCHIVE</span>
+            </h2>
+            <p class="section-desc">
+              精選近期平面視覺、攝影紀實、書籍編排與實驗研究。點擊任一作品可開啟完整介紹與多圖幻燈片檢視。
+            </p>
+          </div>
+        </div>
+
+        <!-- 互動控制列：分類篩選 + 檢視模式切換 -->
+        <div class="works-toolbar reveal">
+          <div id="filter-bar" class="filter-bar" role="tablist" aria-label="作品分類篩選"></div>
+
+          <div class="view-switcher" role="group" aria-label="作品呈現方式">
+            <button type="button" class="view-btn is-active" data-view="grid" aria-pressed="true">
+              <span class="mono-label">GRID</span>
+              <span>編輯版面</span>
+            </button>
+            <button type="button" class="view-btn" data-view="index" aria-pressed="false">
+              <span class="mono-label">INDEX</span>
+              <span>清單索引</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 狀態提示列 -->
+        <div class="works-status-bar mono-label">
+          <span id="works-count-label">SHOWING 13 OF 13 PROJECTS</span>
+          <span class="works-status-hint">CLICK ANY WORK FOR CASE STUDY &amp; SLIDESHOW ↗</span>
+        </div>
+
+        <!-- 作品網格視圖（非對稱 12 欄編輯式編排） -->
+        <div id="works-grid" class="works-grid grid-12" role="region" aria-label="作品集版面檢視"></div>
+
+        <!-- 作品索引清單視圖（懸停顯示浮動縮圖預覽） -->
+        <div id="works-index" class="works-index" hidden role="region" aria-label="作品集清單檢視"></div>
+      </div>
+    </section>
+
+    <!-- 03 / 關於我 ABOUT -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header grid-12 reveal">
+          <div class="section-header__index">
+            <span class="mono-label">03 / ABOUT CREATOR</span>
+          </div>
+          <div class="section-header__title-wrap">
+            <h2 class="section-title">
+              <span class="section-title__tc">關於我</span>
+              <span class="section-title__en">PROFILE</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="about-layout grid-12">
+          <!-- 左側肖像與攝影資訊 -->
+          <div class="about-media reveal">
+            <figure class="about-portrait">
+              <div class="img-frame ratio-3-4">
+                <img id="about-portrait-img" src="assets/works/deconstruct/deconstruct-01.jpg" alt="郭柏辰《解構》黑白自拍影像拼貼作品">
+              </div>
+              <figcaption class="about-portrait__caption">
+                <span class="mono-label">SELF-PORTRAIT · 解構</span>
+              </figcaption>
+            </figure>
+
+            <dl class="about-facts" id="about-facts"></dl>
+          </div>
+
+          <!-- 右側創作自述與手風琴選單 -->
+          <div class="about-content reveal reveal--delay-1">
+            <p class="about-statement" id="about-statement"></p>
+            <div class="about-bio" id="about-bio"></div>
+
+            <!-- 互動手風琴選單 -->
+            <div class="accordion-wrap">
+              <div class="accordion-wrap__head mono-label">
+                <span>INDEX DETAILS / 經歷、展覽與合作方式</span>
+                <span>EXPAND +</span>
+              </div>
+              <div id="about-accordion" class="accordion"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / 聯絡資訊 CONTACT（深色反轉區塊建立視覺節奏） -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="section-header section-header--inverse grid-12 reveal">
+          <div class="section-header__index">
+            <span class="mono-label">04 / CONTACT</span>
+          </div>
+          <div class="section-header__title-wrap">
+            <h2 class="section-title section-title--inverse">
+              <span class="section-title__tc">聯絡與合作</span>
+              <span class="section-title__en">INQUIRY</span>
+            </h2>
+            <p class="section-desc section-desc--inverse" id="contact-availability"></p>
+          </div>
+        </div>
+
+        <div class="contact-layout grid-12">
+          <!-- 左側直接聯絡方式與一鍵複製信箱 -->
+          <div class="contact-info reveal">
+            <div class="contact-email-block">
+              <span class="mono-label">DIRECT EMAIL / 電子郵件</span>
+              <div class="contact-email-row">
+                <a id="contact-email-link" href="mailto:chris03208818@gmail.com" class="contact-email">chris03208818@gmail.com</a>
+                <button id="copy-email-btn" type="button" class="copy-btn" aria-label="複製電子郵件地址">
+                  <span class="mono-label">COPY</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-channels">
+              <div class="contact-channel">
+                <span class="mono-label">BASE / 據點</span>
+                <p id="contact-location"></p>
+              </div>
+              <div class="contact-channel">
+                <span class="mono-label">RESPONSE / 回覆時間</span>
+                <p id="contact-response"></p>
+              </div>
+            </div>
+
+            <div class="contact-socials-wrap">
+              <span class="mono-label">CHANNELS / 社群與檔案</span>
+              <ul id="contact-socials" class="contact-socials"></ul>
+            </div>
+          </div>
+
+          <!-- 右側極簡無框線底線表單 -->
+          <div class="contact-form-wrap reveal reveal--delay-1">
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row form-row--2">
+                <div class="form-field">
+                  <label for="input-name" class="mono-label">NAME / 姓名或單位 *</label>
+                  <input id="input-name" name="name" type="text" placeholder="請輸入您的稱呼或團隊名稱" required autocomplete="name">
+                  <span class="form-error" data-error-for="name"></span>
+                </div>
+                <div class="form-field">
+                  <label for="input-email" class="mono-label">EMAIL / 電子郵件 *</label>
+                  <input id="input-email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+                  <span class="form-error" data-error-for="email"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="input-type" class="mono-label">PROJECT TYPE / 合作類型</label>
+                <select id="input-type" name="projectType">
+                  <option value="graphic">平面設計與視覺識別 Graphic Design &amp; Identity</option>
+                  <option value="photography">建築 / 藝術 / 紀實攝影 Photography</option>
+                  <option value="editorial">書籍與刊物編排 Editorial &amp; Publication</option>
+                  <option value="experimental">實驗視覺與展覽合作 Experimental &amp; Exhibition</option>
+                  <option value="other">其他合作或交流 Other / Say Hello</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="input-message" class="mono-label">MESSAGE / 專案簡述與時程 *</label>
+                <textarea id="input-message" name="message" rows="4" placeholder="歡迎簡短分享專案內容、預計時程或想交流的主題⋯" required></textarea>
+                <span class="form-error" data-error-for="message"></span>
+              </div>
+
+              <!-- 隱形欄位：給後端做基本機器人過濾，不影響一般訪客操作 -->
+              <div class="form-field form-honeypot" aria-hidden="true">
+                <label for="input-website">WEBSITE</label>
+                <input id="input-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn-editorial btn-editorial--inverse">
+                  <span>送出訊息</span>
+                  <span class="btn-editorial__en">SEND MESSAGE</span>
+                  <span class="btn-editorial__arrow" aria-hidden="true">→</span>
+                </button>
+                <span class="form-note mono-label">SECURE FORM — 送出後會寄到創作者信箱</span>
+              </div>
+
+              <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 編輯式頁尾 Colophon -->
+        <footer class="site-footer">
+          <div class="site-footer__grid grid-12">
+            <div class="footer-col">
+              <span class="mono-label">© 2026 郭柏辰 BO-CHEN KUO</span>
+              <p class="footer-copy">ALL RIGHTS RESERVED. 保留一切權利。</p>
+            </div>
+            <div class="footer-col">
+              <span class="mono-label">COLOPHON / 字體與系統</span>
+              <p class="footer-copy">Noto Sans TC · Archivo · Inter · IBM Plex Mono<br>Monochrome v1.0</p>
+            </div>
+            <div class="footer-col footer-col--end">
+              <button type="button" id="back-to-top" class="back-to-top">
+                <span class="mono-label">BACK TO TOP</span>
+                <span aria-hidden="true">↑</span>
+              </button>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- 作品詳細介紹與輪播幻燈片覆蓋抽屜 (Case Study Modal) -->
+  <div id="project-modal" class="project-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+    <div class="project-modal__backdrop" data-close-modal></div>
+    <div class="project-modal__panel" role="document">
+      <div class="project-modal__topbar">
+        <div class="project-modal__top-meta">
+          <span id="modal-code" class="mono-label">WORK 01</span>
+          <span class="mono-label">/</span>
+          <span id="modal-category" class="mono-label">GRAPHIC DESIGN</span>
+        </div>
+        <div class="project-modal__top-actions">
+          <span class="mono-label modal-kbd-hint">← → 切換影像 · ESC 關閉</span>
+          <button id="modal-close" type="button" class="modal-close" aria-label="關閉作品詳情">
+            <span class="mono-label">CLOSE</span>
+            <span class="modal-close__x" aria-hidden="true">✕</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="modal-scroll-area" class="project-modal__scroll">
+        <div class="modal-content">
+          <!-- 標題區塊 -->
+          <div class="modal-header grid-12">
+            <div class="modal-header__main">
+              <h2 id="modal-title" class="modal-title"></h2>
+              <p id="modal-subtitle" class="modal-subtitle"></p>
+            </div>
+            <div class="modal-header__year">
+              <span id="modal-year" class="modal-year-big"></span>
+            </div>
+          </div>
+
+          <!-- 互動輪播幻燈片 (Slideshow / Carousel) -->
+          <section class="carousel" aria-label="作品影像輪播">
+            <div class="carousel__viewport" id="carousel-viewport">
+              <div class="carousel__track" id="carousel-track"></div>
+            </div>
+
+            <div class="carousel__controls">
+              <div class="carousel__caption-wrap">
+                <span id="carousel-counter" class="mono-label carousel__counter">01 / 01</span>
+                <div class="carousel__caption-body">
+                  <p id="carousel-caption" class="carousel__caption"></p>
+                  <span id="carousel-meta" class="carousel__caption-meta"></span>
+                </div>
+              </div>
+              <div class="carousel__nav">
+                <button id="carousel-prev" type="button" class="carousel__btn" aria-label="上一張圖片">←</button>
+                <div id="carousel-dots" class="carousel__dots" role="tablist" aria-label="選擇幻燈片"></div>
+                <button id="carousel-next" type="button" class="carousel__btn" aria-label="下一張圖片">→</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 作品詳細資料與創作論述 -->
+          <div class="modal-body grid-12">
+            <aside class="modal-meta">
+              <dl id="modal-specs" class="modal-specs"></dl>
+
+              <!-- 未來單件作品色彩系統預留展示插槽 -->
+              <div class="palette-slot" id="modal-palette-slot">
+                <span class="mono-label">COLOR SYSTEM / 色彩配置預留</span>
+                <div class="palette-slot__swatches" id="modal-swatches"></div>
+                <p class="palette-slot__note" id="modal-palette-note"></p>
+              </div>
+            </aside>
+
+            <div class="modal-narrative">
+              <div class="narrative-block">
+                <span class="mono-label">01 / OVERVIEW 作品概要</span>
+                <p id="modal-overview"></p>
+              </div>
+              <div class="narrative-block">
+                <span class="mono-label">02 / APPROACH 視覺與概念</span>
+                <p id="modal-approach"></p>
+              </div>
+              <div class="narrative-block" id="modal-credits-block">
+                <span class="mono-label">03 / CREDITS 製作團隊</span>
+                <p id="modal-credits"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 上一件 / 下一件作品導覽 -->
+          <div class="modal-footer-nav">
+            <button id="modal-prev-project" type="button" class="project-nav-btn">
+              <span class="mono-label">← PREV PROJECT</span>
+              <span id="modal-prev-title" class="project-nav-btn__title"></span>
+            </button>
+            <button id="modal-next-project" type="button" class="project-nav-btn project-nav-btn--next">
+              <span class="mono-label">NEXT PROJECT →</span>
+              <span id="modal-next-title" class="project-nav-btn__title"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量通知提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <!-- 資料層與主邏輯（使用傳統 script 順序載入，確保 file:// 直接開啟與部署伺服器皆可運作） -->
+  <script src="data/site-config.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="data/profile.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

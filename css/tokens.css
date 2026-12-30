@@ -1,0 +1,71 @@
+/* ============================================================
+   設計系統變數 tokens.css
+   - 純白中性黑白灰基底（無暖黃色偏）
+   - 作品縮圖保留原色；每個作品仍保有獨立 theme 色票插槽
+   ============================================================ */
+
+:root {
+  /* 色彩系統：純白與中性灰階 */
+  --bg-paper: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F2F2F2;
+  --bg-inverse: #0F0F0F;
+  --bg-inverse-soft: #1A1A1A;
+
+  --ink-primary: #111111;
+  --ink-secondary: #525252;
+  --ink-muted: #767676;
+  --ink-inverse: #FFFFFF;
+  --ink-inverse-muted: #A3A3A3;
+
+  --line-hairline: rgba(17, 17, 17, 0.13);
+  --line-strong: rgba(17, 17, 17, 0.42);
+  --line-inverse: rgba(255, 255, 255, 0.18);
+  --line-inverse-strong: rgba(255, 255, 255, 0.56);
+
+  /* 單件作品覆寫用插槽（開啟作品詳情時動態套用） */
+  --project-accent: #111111;
+  --project-surface: #FFFFFF;
+  --project-ink: #111111;
+
+  /* 字體系統：現代黑體 TC（類文鼎晶熙黑）、可變字寬無襯線 EN、等寬索引 */
+  --font-tc: 'Noto Sans TC', 'AR JingXiHei', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', sans-serif;
+  --font-display: 'Archivo', 'Noto Sans TC', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Inter', 'Noto Sans TC', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 流體字級比例 */
+  --text-xs: clamp(0.6875rem, 0.65rem + 0.15vw, 0.75rem);
+  --text-sm: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+  --text-base: clamp(0.9375rem, 0.9rem + 0.18vw, 1.03125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-xl: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
+  --text-2xl: clamp(2.15rem, 1.5rem + 2.8vw, 4rem);
+  --text-hero: clamp(3.1rem, 1.4rem + 6.9vw, 8.2rem);
+
+  /* 網格與版面間距 */
+  --container-max: 1480px;
+  --gutter: clamp(1rem, 2.2vw, 2rem);
+  --grid-gap: clamp(0.875rem, 1.4vw, 1.5rem);
+  --header-h: 64px;
+  --section-space: clamp(5.5rem, 10vw, 10rem);
+
+  /* 動態曲線 */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sharp: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 220ms;
+  --dur-base: 420ms;
+  --dur-slow: 720ms;
+
+  --radius-none: 0px;
+  --radius-pill: 999px;
+
+  --z-base: 1;
+  --z-header: 40;
+  --z-grid-overlay: 45;
+  --z-preview: 50;
+  --z-cursor: 55;
+  --z-drawer: 60;
+  --z-modal: 80;
+  --z-toast: 100;
+}
